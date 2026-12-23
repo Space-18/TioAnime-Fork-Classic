@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:icon="@drawable/ic_favorite_shortcut_48dp" android:enabled="true" android:shortcutId="favorites_shortcut" android:shortcutShortLabel="@string/title_fav">
+        <intent android:targetPackage="com.axiel7.tioanime3" android:action="openFavorites" android:targetClass="com.axiel7.tioanime3.activity.MainActivity" />
+    </shortcut>
+</shortcuts>

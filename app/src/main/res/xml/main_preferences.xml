@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory app:title="@string/player_header">
+        <SwitchPreferenceCompat app:icon="@drawable/ic_round_play_circle_outline_24" app:key="useExternalPlayer" app:summary="@string/player_summary" app:title="@string/player_setting" />
+        <ListPreference app:defaultValue="Auto" app:entries="@array/servers" app:entryValues="@array/servers" app:icon="@drawable/ic_round_video_library_24" app:key="defaultServer" app:summary="%s" app:title="Servidor por defecto" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/application">
+        <SwitchPreferenceCompat app:defaultValue="true" app:enabled="false" app:icon="@drawable/ic_refresh_black_24dp" app:key="searchUpdates" app:summary="@string/search_updates_summary" app:title="@string/search_updates" />
+        <Preference app:key="about" app:summary="@string/developer_info" app:title="Versión 1.0" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/account">
+        <Preference app:icon="@drawable/ic_account_circle_black_24dp" app:key="username" app:summary="N/A" app:title="@string/user" />
+        <Preference app:key="change_password" app:title="@string/change_password" />
+        <Preference app:icon="@drawable/ic_power_settings_new_white_24dp" app:key="logout" app:title="@string/log_out" />
+    </PreferenceCategory>
+    <PreferenceCategory app:title="@string/about_header">
+        <Preference app:icon="@drawable/discord" app:key="discord" app:summary="@string/discord_join" app:title="@string/discord" />
+        <Preference app:icon="@drawable/ic_round_star_24" app:isPreferenceVisible="false" app:key="rate_us" app:summary="@string/rate_us_summary" app:title="@string/rate_us" />
+        <Preference app:icon="@drawable/ic_baseline_feedback_24" app:key="feedback" app:title="@string/send_feedback" />
+    </PreferenceCategory>
+</PreferenceScreen>

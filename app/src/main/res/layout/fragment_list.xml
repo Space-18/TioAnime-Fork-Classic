@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:animateLayoutChanges="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.appbar.AppBarLayout android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:background="@drawable/tab_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:layout_marginBottom="15.0dp" android:layout_marginStart="15.0dp" android:layout_marginEnd="15.0dp" app:layout_scrollFlags="scroll|enterAlways">
+            <com.google.android.material.tabs.TabLayout android:id="@id/list_tab_layout" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="52.0dp" android:layout_marginStart="8.0dp" android:layout_marginEnd="8.0dp" style="@style/Theme.Widget.Tabs" />
+        </FrameLayout>
+        <View android:id="@id/divider" android:background="?android:listDivider" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <androidx.viewpager.widget.ViewPager android:id="@id/list_tab_viewPager" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

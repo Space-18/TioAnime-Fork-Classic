@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@drawable/ic_round_home_24" android:id="@id/navigation_home" android:title="@string/title_home" />
+    <item android:icon="@drawable/ic_round_video_library_24" android:id="@id/navigation_directory" android:title="@string/title_dashboard" />
+    <item android:icon="@drawable/ic_round_sensors_24" android:id="@id/navigation_emission" android:title="@string/title_emision" />
+    <item android:icon="@drawable/ic_round_format_list_bulleted_24" android:id="@id/navigation_list" android:title="@string/title_list" />
+</menu>

@@ -1,0 +1,31 @@
+# ---------- Secrets / per-machine config ----------
+local.properties
+app/google-services.json
+app/watched-sync.json
+*.jks
+*.keystore
+keystore.properties
+.env
+*.env
+
+# ---------- Build output ----------
+*.apk
+*.aab
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# ---------- IDE ----------
+.idea/
+*.iml
+.vscode/
+
+# ---------- OS / logs ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
