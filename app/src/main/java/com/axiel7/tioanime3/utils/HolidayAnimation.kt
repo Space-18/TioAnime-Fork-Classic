@@ -3,6 +3,7 @@ package com.axiel7.tioanime3.utils
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
@@ -37,6 +38,7 @@ object HolidayAnimation {
     enum class Kind { CHRISTMAS, NEW_YEAR }
 
     const val EXTRA_FORCE = "holiday"
+    const val EXTRA_AFTER_LOGIN = "holidayAfterLogin"
 
     fun today(calendar: Calendar = Calendar.getInstance()): Kind? {
         val month = calendar.get(Calendar.MONTH)
@@ -56,6 +58,13 @@ object HolidayAnimation {
                 else -> null
             }
         } else null
+
+        // Only when the app is opened (launcher icon or right after logging in), not when
+        // MainActivity is recreated by other navigation such as up/back from a child screen.
+        val intent = activity.intent
+        val opened = (intent?.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER)) ||
+            intent?.getBooleanExtra(EXTRA_AFTER_LOGIN, false) == true
+        if (forced == null && !opened) return
 
         val calendar = Calendar.getInstance()
         val kind = forced ?: today(calendar) ?: return
@@ -94,7 +103,7 @@ class HolidayAnimationView(
     private val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.parseColor("#fcbe01")
         textAlign = Paint.Align.CENTER
-        textSize = 38 * resources.displayMetrics.scaledDensity
+        textSize = TITLE_SP * resources.displayMetrics.scaledDensity
         typeface = ResourcesCompat.getFont(context, R.font.asap)
         isFakeBoldText = true
         setShadowLayer(12 * density, 0f, 0f, Color.argb(200, 0, 0, 0))
@@ -102,7 +111,7 @@ class HolidayAnimationView(
     private val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
         textAlign = Paint.Align.CENTER
-        textSize = 16 * resources.displayMetrics.scaledDensity
+        textSize = SUBTITLE_SP * resources.displayMetrics.scaledDensity
         typeface = ResourcesCompat.getFont(context, R.font.asap)
         setShadowLayer(8 * density, 0f, 0f, Color.argb(200, 0, 0, 0))
     }
@@ -153,6 +162,10 @@ class HolidayAnimationView(
             addUpdateListener { textScale = it.animatedValue as Float }
             start()
         }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
         announceForAccessibility(title)
     }
 
@@ -163,13 +176,26 @@ class HolidayAnimationView(
             intArrayOf(Color.argb(200, 6, 12, 21), Color.argb(120, 6, 12, 21), Color.argb(200, 6, 12, 21)),
             null, Shader.TileMode.CLAMP
         )
-        // Shrink the title if it doesn't fit (small screens / large font scale).
+        // Fit title and subtitle to the width (small screens / large font scale), recomputed from
+        // the base size so they grow back after rotating to landscape.
         val maxWidth = w * 0.9f
-        val measured = titlePaint.measureText(title)
-        if (measured > maxWidth) titlePaint.textSize *= maxWidth / measured
+        fitText(titlePaint, title, TITLE_SP, maxWidth)
+        fitText(subtitlePaint, subtitle, SUBTITLE_SP, maxWidth)
+        // MainActivity handles rotation itself: spread existing flakes over the new size.
+        if (oldw > 0 && oldh > 0) {
+            val sx = w.toFloat() / oldw
+            val sy = h.toFloat() / oldh
+            flakes.forEach { it.x *= sx; it.y *= sy }
+        }
         if (kind == HolidayAnimation.Kind.CHRISTMAS && flakes.isEmpty()) {
             repeat(110) { flakes += newFlake(w, h, anywhere = true) }
         }
+    }
+
+    private fun fitText(paint: Paint, text: String, baseSp: Float, maxWidth: Float) {
+        paint.textSize = baseSp * resources.displayMetrics.scaledDensity
+        val measured = paint.measureText(text)
+        if (measured > maxWidth) paint.textSize *= maxWidth / measured
     }
 
     private fun newFlake(w: Int, h: Int, anywhere: Boolean): Flake {
@@ -307,21 +333,19 @@ class HolidayAnimationView(
         canvas.save()
         canvas.scale(textScale, textScale, cx, cy)
         canvas.drawText(title, cx, cy, titlePaint)
-        canvas.drawText(subtitle, cx, cy + 34 * density, subtitlePaint)
+        canvas.drawText(subtitle, cx, cy + titlePaint.textSize * 0.9f, subtitlePaint)
         canvas.restore()
     }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        if (event.actionMasked == MotionEvent.ACTION_UP) {
-            performClick()
-            close()
-        }
+        if (event.actionMasked == MotionEvent.ACTION_UP) performClick()
         return true
     }
 
     override fun performClick(): Boolean {
         super.performClick()
+        close()
         return true
     }
 
@@ -336,6 +360,8 @@ class HolidayAnimationView(
 
     private companion object {
         const val DURATION_MS = 4500f
+        const val TITLE_SP = 38f
+        const val SUBTITLE_SP = 16f
         const val FADE_IN_MS = 350L
         const val FADE_OUT_MS = 600L
     }
