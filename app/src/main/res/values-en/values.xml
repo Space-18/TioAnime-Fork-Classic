@@ -131,4 +131,7 @@
   <string name="player_locked">Screen locked. Tap the lock to unlock</string>
   <string name="player_play_action">Play</string>
   <string name="player_pause_action">Pause</string>
+  <string name="holiday_christmas">Merry Christmas!</string>
+  <string name="holiday_new_year">Happy New Year %1$d!</string>
+  <string name="holiday_subtitle">Thanks for watching anime with TioAnime</string>
 </resources>

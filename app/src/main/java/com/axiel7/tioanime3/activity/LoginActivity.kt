@@ -19,6 +19,7 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.google.gson.stream.JsonReader
 import okhttp3.ResponseBody
+import com.axiel7.tioanime3.utils.HolidayAnimation
 import com.axiel7.tioanime3.utils.SharedPrefsHelpers
 import com.google.android.material.textfield.TextInputEditText
 import retrofit2.Call
@@ -133,7 +134,7 @@ class LoginActivity : AppCompatActivity() {
         sharedPref.saveString("username", data.name)
         sharedPref.saveString("rememberMe", data.remember_me)
         com.axiel7.tioanime3.utils.WatchedSync.start(this@LoginActivity)
-        startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+        startActivity(Intent(this@LoginActivity, MainActivity::class.java).putExtra(HolidayAnimation.EXTRA_AFTER_LOGIN, true))
         finish()
     }
 }
