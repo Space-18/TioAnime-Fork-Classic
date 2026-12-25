@@ -14,6 +14,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.axiel7.tioanime3.R
@@ -53,6 +54,11 @@ class OfflineActivity : AppCompatActivity() {
         setTheme(R.style.AppTheme)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_offline)
+        setSupportActionBar(findViewById<Toolbar>(R.id.setting_toolbar))
+        supportActionBar?.apply {
+            setDisplayHomeAsUpEnabled(true)
+            setDisplayShowHomeEnabled(true)
+        }
         recyclerView = findViewById(R.id.recycler_episodes)
         emptyView = findViewById(R.id.offline_empty)
         recyclerView.adapter = adapter

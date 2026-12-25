@@ -28,6 +28,7 @@ import com.axiel7.tioanime3.api.Constants
 import com.axiel7.tioanime3.api.RetrofitFactory
 import com.axiel7.tioanime3.api.TioAnimeApiService
 import com.axiel7.tioanime3.model.UpdaterResponse
+import com.axiel7.tioanime3.utils.HolidayAnimation
 import com.axiel7.tioanime3.utils.SharedPrefsHelpers
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -97,6 +98,8 @@ class MainActivity : AppCompatActivity() {
         File(updateFilePath).let { if (it.exists()) it.delete() }
 
         checkForUpdates()
+
+        if (savedInstanceState == null && !isFinishing) HolidayAnimation.maybeShow(this)
 
         val toolbar = findViewById<Toolbar>(R.id.main_toolbar)
         setSupportActionBar(toolbar)

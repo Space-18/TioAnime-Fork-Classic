@@ -131,4 +131,7 @@
   <string name="player_locked">Pantalla bloqueada. Toca el candado para desbloquear</string>
   <string name="player_play_action">Reproducir</string>
   <string name="player_pause_action">Pausar</string>
+  <string name="holiday_christmas">¡Feliz Navidad!</string>
+  <string name="holiday_new_year">¡Feliz Año %1$d!</string>
+  <string name="holiday_subtitle">Gracias por ver anime con TioAnime</string>
 </resources>
