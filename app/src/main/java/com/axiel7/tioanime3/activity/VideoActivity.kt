@@ -60,7 +60,8 @@ import com.axiel7.tioanime3.model.Episode
 import com.axiel7.tioanime3.model.EpisodeResponse
 import com.axiel7.tioanime3.utils.PlayerGestures
 import com.axiel7.tioanime3.utils.SharedPrefsHelpers
-import com.axiel7.tioanime3.utils.YourUpload
+import com.axiel7.tioanime3.model.Videos
+import com.axiel7.tioanime3.utils.DashSource
 import com.axiel7.tioanime3.utils.formatEpisode
 import com.google.android.gms.cast.framework.CastButtonFactory
 import com.google.android.gms.cast.framework.CastContext
@@ -168,9 +169,10 @@ class VideoActivity : AppCompatActivity() {
                 "dash" -> {
                     videoTitle = animeTitle
                     currentServer = "dash"
-                    // Load the episode info (prev/next ids, title) without replacing the chosen server.
-                    getVideoServers(episodeId.takeIf { it != 0 }, true, play = false)
-                    playDash(embedUrl!!)
+                    // With the episode known, load it so dash can fall back YourUpload -> Voe
+                    // (currentServer keeps dash). Otherwise play the single embed we got.
+                    if (episodeId != 0) getVideoServers(episodeId, true)
+                    else playDash(listOf(Videos(DashSource.DASH, embedUrl!!)))
                 }
                 "Prime" -> {
                     videoTitle = animeTitle
@@ -223,7 +225,7 @@ class VideoActivity : AppCompatActivity() {
                     if (!play) return
 
                     val defaultServer = sharedPref.getString("defaultServer", "Auto") ?: "Auto"
-                    val videos = YourUpload.withDash(ep.videos)
+                    val videos = DashSource.withDash(ep.videos)
                     var chosenId = ""
                     // Prev/next keeps the server in use (e.g. dash) when the episode has it.
                     val keep = videos.firstOrNull { it.id == currentServer }
@@ -237,7 +239,7 @@ class VideoActivity : AppCompatActivity() {
                     }
                     currentServer = chosenId
                     when (chosenId) {
-                        "dash" -> videoUrl?.let { playDash(it) }
+                        "dash" -> playDash(ep.videos.orEmpty().ifEmpty { listOf(Videos(DashSource.DASH, videoUrl.orEmpty())) })
                         "Fembed2" -> lifecycleScope.launch { initPlayer(convertFembedUrl(videoUrl!!)) }
                         else -> videoUrl?.let { initWebView(it) }
                     }
@@ -281,19 +283,23 @@ class VideoActivity : AppCompatActivity() {
         getVideoServers(episodeId, true)
     }
 
-    /** "dash" = native player. Now fed by the YourUpload mp4; old dash api urls kept as fallback. */
-    private fun playDash(url: String) {
-        if (YourUpload.isYourUpload(url)) playYourUpload(url) else getDashFile(url)
-    }
-
-    /** YourUpload: play the direct mp4 natively (needs Referer); fall back to the web embed. */
-    private fun playYourUpload(embedUrl: String) {
+    /**
+     * "dash" = native player, fed by a direct mp4: YourUpload first, Voe as fallback (DashSource).
+     * If none resolves, the first embed opens in the web player. Old dash api urls still go to
+     * getDashFile.
+     */
+    private fun playDash(videos: List<Videos>) {
+        val embeds = videos.filter { DashSource.canResolve(it.url) }
+        if (embeds.isEmpty()) {
+            videos.firstOrNull { it.url.isNotEmpty() }?.let { getDashFile(it.url) }
+            return
+        }
         loadingBar.post { loadingBar.show() }
         lifecycleScope.launch {
-            val file = YourUpload.resolve(embedUrl)
+            val direct = DashSource.resolve(embeds)
             if (isFinishing || isDestroyed) return@launch
-            if (file != null) initPlayer(file, mapOf("Referer" to YourUpload.REFERER))
-            else initWebView(embedUrl)
+            if (direct != null) initPlayer(direct.url, direct.headers)
+            else initWebView(embeds.first().url)
         }
     }
 

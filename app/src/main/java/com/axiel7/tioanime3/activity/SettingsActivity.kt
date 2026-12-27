@@ -12,6 +12,7 @@ import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceManager
+import com.axiel7.tioanime3.BuildConfig
 import com.axiel7.tioanime3.R
 import com.axiel7.tioanime3.utils.SharedPrefsHelpers
 
@@ -24,7 +25,7 @@ class SettingsActivity : AppCompatActivity(), SharedPreferences.OnSharedPreferen
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.main_preferences, rootKey)
 
-            findPreference<Preference>("about")?.title = getString(R.string.version) + " 3.1.2"
+            findPreference<Preference>("about")?.title = getString(R.string.version) + " " + BuildConfig.VERSION_NAME
 
             findPreference<Preference>("feedback")?.setOnPreferenceClickListener {
                 val intent = Intent(Intent.ACTION_SENDTO).apply {

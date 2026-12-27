@@ -43,14 +43,16 @@ android {
         applicationId = "com.axiel7.tioanime3"
         minSdk = 21
         targetSdk = 35
-        versionCode = 36
-        versionName = "3.1.2"
+        versionCode = 37
+        versionName = "3.2.0"
         vectorDrawables.useSupportLibrary = true
         multiDexEnabled = true
         buildConfigField("String", "WATCHED_PROJECT_ID", "\"${watchedSync["projectId"].orEmpty()}\"")
         buildConfigField("String", "WATCHED_APP_ID", "\"${watchedSync["appId"].orEmpty()}\"")
         buildConfigField("String", "WATCHED_API_KEY", "\"${watchedSync["apiKey"].orEmpty()}\"")
         buildConfigField("String", "TIOANIME_AUTH", "\"${localProps.getProperty("tioanime.auth", "")}\"")
+        // Testing only: `gradlew assembleDebug -PdashForceVoe=true` skips YourUpload so dash uses Voe.
+        buildConfigField("boolean", "DASH_FORCE_VOE", (project.findProperty("dashForceVoe") == "true").toString())
     }
 
     buildTypes {

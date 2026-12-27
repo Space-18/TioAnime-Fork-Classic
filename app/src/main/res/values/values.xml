@@ -144,10 +144,11 @@
   <string name="download">Descargar</string>
   <string name="downloads">Descargas</string>
   <string name="already_downloaded">Este episodio ya está descargado</string>
-  <string name="download_unavailable">Descarga disponible solo con el servidor YourUpload</string>
+  <string name="download_unavailable">Descarga disponible solo con los servidores YourUpload o Voe</string>
   <string name="download_failed">Descarga fallida</string>
   <string name="download_pending">En cola…</string>
   <string name="download_progress">Descargando %1$d%%</string>
+  <string name="download_server" translatable="false">%1$s · %2$s</string>
   <string name="other_downloads">Otros archivos</string>
   <string name="downloaded_count">%1$d descargado(s)</string>
   <string name="no_downloads">No hay episodios descargados</string>

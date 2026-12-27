@@ -17,7 +17,7 @@ import com.axiel7.tioanime3.api.Constants
 import com.axiel7.tioanime3.model.Episode
 import com.axiel7.tioanime3.model.EpisodeResponse
 import com.axiel7.tioanime3.utils.EpisodeDownloads
-import com.axiel7.tioanime3.utils.YourUpload
+import com.axiel7.tioanime3.utils.DashSource
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -91,7 +91,7 @@ object EpisodeOptions {
         onDetails: (() -> Unit)?,
     ) {
         val activity = fragment.requireActivity()
-        val servers = YourUpload.withDash(ep.videos)
+        val servers = DashSource.withDash(ep.videos)
         val serverNames = servers.map { it.id }
         val serverUrls = servers.map { it.url }
         val downloadTitles = ep.downloads.orEmpty().map { it.title.orEmpty() }
@@ -119,11 +119,8 @@ object EpisodeOptions {
                 .create().show()
         }
         dialog.findViewById<TextView>(R.id.download)?.setOnClickListener {
-            // Native download: only YourUpload exposes a direct mp4 (needs its Referer header).
-            val embed = ep.videos.orEmpty().firstOrNull {
-                it.id.equals(YourUpload.SERVER_NAME, true) || YourUpload.isYourUpload(it.url)
-            }?.url
-            if (embed == null) {
+            // Native download: only hosts with a direct mp4 (YourUpload, else Voe).
+            if (!ep.videos.orEmpty().any { DashSource.canResolve(it.url) }) {
                 Toast.makeText(activity, R.string.download_unavailable, Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
@@ -131,19 +128,20 @@ object EpisodeOptions {
             val appContext = activity.applicationContext
             progressBar.visibility = View.VISIBLE
             activity.lifecycleScope.launch {
-                val file = YourUpload.resolve(embed)
+                val direct = DashSource.resolve(ep.videos)
                 progressBar.visibility = View.GONE
-                if (file == null) {
+                if (direct == null) {
                     Toast.makeText(appContext, R.string.download_failed, Toast.LENGTH_SHORT).show()
                     return@launch
                 }
                 EpisodeDownloads.enqueue(
-                    appContext, file, YourUpload.playbackHeaders,
+                    appContext, direct.url, direct.headers,
                     episodeId = ep.id,
                     animeId = ep.anime_id,
                     animeType = animeType,
                     animeTitle = fullAnimeTitle ?: animeTitle.orEmpty(),
                     episodeNumber = ep.number,
+                    server = direct.server,
                 )
             }
         }

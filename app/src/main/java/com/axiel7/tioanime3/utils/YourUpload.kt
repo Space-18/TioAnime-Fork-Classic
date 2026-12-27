@@ -1,6 +1,5 @@
 package com.axiel7.tioanime3.utils
 
-import com.axiel7.tioanime3.model.Videos
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -25,20 +24,6 @@ object YourUpload {
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .build()
-    }
-
-    /** Original server id of the native player. The API no longer sends it. */
-    const val DASH = "dash"
-
-    /**
-     * Server list with a "dash" entry (native player) built from the YourUpload embed, placed first
-     * like the original server order. The real servers (YourUpload included) stay as they are.
-     */
-    fun withDash(videos: List<Videos>?): List<Videos> {
-        val list = videos.orEmpty()
-        if (list.any { it.id.equals(DASH, true) }) return list
-        val embed = list.firstOrNull { it.id.equals(SERVER_NAME, true) || isYourUpload(it.url) } ?: return list
-        return listOf(Videos(DASH, embed.url)) + list
     }
 
     fun isYourUpload(url: String?): Boolean = url?.contains("yourupload.com", ignoreCase = true) == true
