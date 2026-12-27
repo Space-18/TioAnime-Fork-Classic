@@ -19,6 +19,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
+import com.axiel7.tioanime3.BuildConfig
 import com.axiel7.tioanime3.R
 import com.axiel7.tioanime3.activity.ui.directory.DirectoryFragment
 import com.axiel7.tioanime3.activity.ui.emission.EmissionFragment
@@ -247,6 +248,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        const val CURRENT_VERSION = "3.1.2"
+        // Compared with the updater api version: must stay above it (api says 3.1) or the app would
+        // offer to "update" to the original apk.
+        const val CURRENT_VERSION = BuildConfig.VERSION_NAME
     }
 }

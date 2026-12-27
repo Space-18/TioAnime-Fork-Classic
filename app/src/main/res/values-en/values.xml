@@ -25,7 +25,7 @@
   <string name="download">Download</string>
   <string name="downloads">Downloads</string>
   <string name="already_downloaded">This episode is already downloaded</string>
-  <string name="download_unavailable">Download only available with the YourUpload server</string>
+  <string name="download_unavailable">Download only available with the YourUpload or Voe servers</string>
   <string name="download_failed">Download failed</string>
   <string name="download_pending">Queued…</string>
   <string name="download_progress">Downloading %1$d%%</string>

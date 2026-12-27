@@ -20,6 +20,8 @@ data class EpisodeDownload(
     val fileName: String,
     val downloadId: Long,
     val createdAt: Long,
+    /** Server the file came from ("YourUpload", "Voe"); null for downloads made before it was saved. */
+    val server: String? = null,
 )
 
 /**
@@ -80,6 +82,7 @@ object EpisodeDownloads {
         animeType: Int,
         animeTitle: String,
         episodeNumber: Float,
+        server: String? = null,
     ) {
         val folder = dir(context) ?: run {
             Toast.makeText(context, R.string.server_error, Toast.LENGTH_SHORT).show()
@@ -113,7 +116,7 @@ object EpisodeDownloads {
             return
         }
         val entry = EpisodeDownload(
-            episodeId, animeId, animeType, animeTitle, episodeNumber, fileName, id, System.currentTimeMillis()
+            episodeId, animeId, animeType, animeTitle, episodeNumber, fileName, id, System.currentTimeMillis(), server
         )
         save(context, all(context).filterNot { it.episodeId == episodeId } + entry)
         Toast.makeText(context, R.string.begin_download, Toast.LENGTH_SHORT).show()

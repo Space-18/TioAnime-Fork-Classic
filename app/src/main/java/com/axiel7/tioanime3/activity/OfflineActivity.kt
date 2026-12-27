@@ -201,12 +201,15 @@ class OfflineActivity : AppCompatActivity() {
                         error(R.drawable.ic_tioanime_white)
                     }
                     v.findViewById<TextView>(R.id.episode_number).text = episodeLabel(row.item)
-                    v.findViewById<TextView>(R.id.size).text = when (row.status) {
+                    val state = when (row.status) {
                         DownloadManager.STATUS_SUCCESSFUL -> "${(row.file?.length() ?: 0) / 1_000_000} MB"
                         DownloadManager.STATUS_FAILED -> getString(R.string.download_failed)
                         DownloadManager.STATUS_PENDING -> getString(R.string.download_pending)
                         else -> getString(R.string.download_progress, row.percent)
                     }
+                    // Server used for the download (older entries don't have it).
+                    v.findViewById<TextView>(R.id.size).text =
+                        row.item.server?.let { getString(R.string.download_server, state, it) } ?: state
                     v.alpha = if (row.status == DownloadManager.STATUS_SUCCESSFUL) 1f else 0.7f
                     v.setOnClickListener { onEpisodeClick(row) }
                     v.setOnLongClickListener {
